@@ -160,7 +160,7 @@ function createApp({ config, db, logger = true }) {
     const { q = '', source, limit = 20, offset = 0 } = request.query;
     let videos;
     if (q.trim()) {
-      const terms = q.trim().split(/\\s+/)
+      const terms = q.trim().split(/\s+/)
         .map((term) => `"${term.replace(/"/g, '""')}"*`).join(' ');
       videos = db.prepare(`
         SELECT v.id, v.title, v.source, v.archive_channel_id, v.archive_message_id,
