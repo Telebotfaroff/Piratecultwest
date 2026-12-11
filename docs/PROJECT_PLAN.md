@@ -451,3 +451,49 @@ The platform is ready for its first production release when:
 ---
 
 **Implementation boundary:** This document records the plan only. No source code, bot configuration, Cloudflare resources, database, or deployment has been created by adding this document.
+
+
+---
+
+## Implementation progress (updated 2026-12-11)
+
+### Phase 0 — Repository and deployment foundation
+- [x] Node.js 22 project manifest and npm scripts.
+- [x] Environment-variable example and secret/database ignore rules.
+- [x] Fastify server entry point, structured logging, graceful shutdown, and `GET /health`.
+- [x] Setup and deployment-neutral README.
+- [x] GitHub Actions workflow for syntax checks and tests.
+- [ ] First CI run and deployment-provider/persistent-disk configuration.
+
+**Status:** foundation committed; runtime/CI validation and hosting choice remain.
+
+### Phase 1 — SQLite foundation and central backend
+- [x] SQLite connection configured with WAL, foreign keys, busy timeout, and safe synchronous mode.
+- [x] Versioned SQL migration runner.
+- [x] Initial users, videos, delivery-bots, settings, and admin-audit schema.
+- [x] Video title/source full-text search index.
+- [x] Authenticated internal API for user upsert, video upsert/search, and admin summary.
+- [x] Initial tests for migrations, authentication, user/video upsert, and title search.
+- [ ] Execute tests in CI and fix any environment-specific failures.
+- [ ] Add production-grade service identity/secret rotation and API rate limiting before connecting real bots.
+
+**Status:** first backend/database foundation committed; not yet runtime-verified or production-ready.
+
+### Files added
+- `package.json`, `.gitignore`, `.env.example`, `README.md`
+- `src/config.js`, `src/server.js`, `src/app.js`
+- `src/db/index.js`, `src/db/migrations/001_initial_schema.sql`
+- `tests/config.test.js`, `tests/backend.test.js`
+- `.github/workflows/ci.yml`
+
+### Current API routes
+- `GET /health`
+- `POST /internal/v1/users`
+- `POST /internal/v1/videos`
+- `GET /internal/v1/videos`
+- `GET /internal/v1/admin/summary`
+
+All internal routes require a bearer token. Do not expose this internal API directly to the public website.
+
+### Not implemented yet
+No Telegram bot, Telegram channel indexer, delivery bot, webhook/polling consumer, force-subscription, shortener integration, premium/referral workflow, backup/restore job, Cloudflare Worker/D1/R2 resource, or production deployment has been created.
