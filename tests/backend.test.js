@@ -28,6 +28,11 @@ test('migrations create core tables and can be applied repeatedly', () => {
     assert.ok(tables.includes('videos'));
     assert.ok(tables.includes('delivery_bots'));
     assert.ok(tables.includes('schema_migrations'));
+    assert.ok(tables.includes('telegram_updates'));
+    assert.ok(tables.includes('delivery_jobs'));
+    assert.ok(tables.includes('premium_requests'));
+    assert.ok(tables.includes('reward_ledger'));
+    assert.ok(tables.includes('backup_history'));
   } finally {
     db.close();
   }
