@@ -10,7 +10,7 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test",
-    "check": "node --check src/server.js && node --check src/app.js && node --check src/config.js && node --check src/db/index.js",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/config.js && node --check src/db/index.js && node --check src/bots/admin.js",
     "start:admin": "node src/bots/admin.js"
   },
   "dependencies": {
