@@ -1,0 +1,17 @@
+{
+  "name": "piratecultwest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Central Node.js backend for the Piratecultwest Telegram video catalog platform",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/config.js && node --check src/db/index.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "fastify": "^5.6.2"
+  }
+}
