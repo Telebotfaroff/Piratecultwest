@@ -1,5 +1,7 @@
 'use strict';
 
+require('dotenv').config();
+
 const { readConfig } = require('./config');
 const { openDatabase, runMigrations } = require('./db');
 const { createApp } = require('./app');
