@@ -497,3 +497,19 @@ All internal routes require a bearer token. Do not expose this internal API dire
 
 ### Not implemented yet
 No Telegram bot, Telegram channel indexer, delivery bot, webhook/polling consumer, force-subscription, shortener integration, premium/referral workflow, backup/restore job, Cloudflare Worker/D1/R2 resource, or production deployment has been created.
+
+
+### Additional foundation work
+- [x] Added migration `002_platform_domains.sql` for archive channels, durable Telegram update inbox/checkpoint state, delivery jobs, force-subscription channels, shortener providers/verifications, premium plans/requests/subscriptions, referral codes/records/reward ledger, and backup/restore history.
+- [x] Added grammY-based main admin bot bootstrap with owner allow-list.
+- [x] Added `/start`, `/admin`, and backend-backed `/status` commands.
+- [x] Added local `.env` loading and admin bot environment variables.
+- [x] Added tests for admin allow-list parsing and authorization.
+
+### Phase 2 — Main admin bot
+- [x] Admin bot process bootstrap and Telegram ID allow-list.
+- [x] Basic command menu and backend status query.
+- [ ] Admin management commands for archive channels, delivery bots, force-subscription, premium, referrals, and backups.
+- [ ] Set the real admin bot token and owner Telegram ID(s) in deployment secrets and verify polling.
+
+**Status:** bootstrap is implemented; operational admin features and live Telegram verification remain.
