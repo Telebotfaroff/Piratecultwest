@@ -29,6 +29,9 @@ Run locally:
 
 ```sh
 npm run dev
+
+# In another process, after setting ADMIN_BOT_TOKEN and ADMIN_TELEGRAM_IDS:
+npm run start:admin
 ```
 
 Run checks:
@@ -55,6 +58,8 @@ Initial routes:
 - `POST /internal/v1/videos` — insert/update an archive message record.
 - `POST /internal/v1/users` — create/update a Telegram user record.
 - `GET /internal/v1/admin/summary` — basic operational counts.
+
+The first admin bot scaffold supports `/start`, `/admin`, and `/status`. It is owner-restricted using `ADMIN_TELEGRAM_IDS` and reads status from the internal API. Feature-management commands are not implemented yet.
 
 This API is for trusted bots/workers only. Do not call it directly from browser JavaScript. A separate public catalog API will be designed for Cloudflare later.
 
